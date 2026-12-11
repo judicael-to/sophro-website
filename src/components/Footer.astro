@@ -1,0 +1,43 @@
+---
+import { infos } from "../data/infos";
+const annee = new Date().getFullYear();
+---
+
+<footer class="bg-gray-800 text-gray-200">
+  <div class="max-w-6xl mx-auto px-6 py-12 grid gap-10 md:grid-cols-3">
+    <div>
+      <p class="text-lg text-white mb-2">{infos.nom}</p>
+      <p class="text-sm mb-4">{infos.metier}</p>
+      <address class="not-italic text-sm leading-relaxed">
+        {infos.adresse.rue}<br />
+        {infos.adresse.codePostal} {infos.adresse.ville}
+      </address>
+    </div>
+    <div class="text-sm space-y-2">
+      <p class="text-lg text-white mb-2">Contact</p>
+      <p>
+        Téléphone :
+        <a href={infos.telephoneLien} class="underline hover:text-white">{infos.telephone}</a>
+      </p>
+      <p>
+        Email :
+        <a href={`mailto:${infos.email}`} class="underline hover:text-white break-all">{infos.email}</a>
+      </p>
+      <p class="pt-2 text-gray-400">Sur rendez-vous, par téléphone ou par mail.</p>
+    </div>
+    <div class="text-sm">
+      <p class="text-lg text-white mb-2">Horaires</p>
+      <ul class="space-y-1">
+        {infos.horaires.map((h) => (
+          <li>{h.jours} : {h.heures}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-gray-700">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex flex-col sm:flex-row justify-between gap-2 text-xs text-gray-400">
+      <p>© {annee} {infos.entreprise}, {infos.nom}</p>
+      <a href="/legal-notice" class="hover:text-white underline">Mentions légales et données personnelles</a>
+    </div>
+  </div>
+</footer>

@@ -7,6 +7,7 @@ import vercel from '@astrojs/vercel/serverless';
 
 export default defineConfig({
 	site: 'https://www.johannechieu.com',
+	trailingSlash: 'never',
 	integrations: [tailwind(), sitemap(), preact()],
 	output: 'server',
 	adapter: vercel({

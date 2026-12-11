@@ -1,17 +1,19 @@
 ---
 // src/pages/index.astro
 import Layouts from "../layouts/Layouts.astro";
+import ContactButtons from "../components/ContactButtons.astro";
 ---
 
 <Layouts
-  title="Johanne CHIEU | Sophrologue au Plessis Robinson"
-  description="Découvrez la sophrologie avec Johanne CHIEU, sophrologue certifiée RNCP. Spécialisée dans l'accompagnement en éducation respiratoire permettant une meilleure gestion des douleurs, du stress, des émotions et des troubles du sommeil ; praticien de la cohérence cardiaque."
+  title="Johanne CHIEU | Sophrologue au Plessis-Robinson (92)"
+  description="Johanne CHIEU, sophrologue certifiée RNCP au Plessis-Robinson (92) : éducation respiratoire, cohérence cardiaque, gestion du stress, des émotions, des douleurs et du sommeil."
 >
   <!-- Hero Section -->
   <section class="relative h-screen">
     <div class="absolute inset-0">
       <img
         src="/images/bg.jpg"
+        fetchpriority="high"
         alt="Méditation et sérénité"
         class="w-full h-full object-cover brightness-75"
       />
@@ -19,20 +21,20 @@ import Layouts from "../layouts/Layouts.astro";
     <div
       class="relative z-10 flex flex-col items-center justify-center h-full text-white px-4"
     >
-      <h1
+      <h1 class="text-lg md:text-xl tracking-wide mb-6 text-center">
+        Johanne CHIEU · Sophrologue au Plessis-Robinson
+      </h1>
+      <p
         class="text-4xl md:text-6xl font-light text-center max-w-4xl leading-tight"
       >
         L'unité du corps et de l'esprit, pour s'ouvrir à plus grand que soi.
-      </h1>
+      </p>
       <p class="mt-6 text-xl md:text-2xl max-w-2xl text-center">
         Découvrez le chemin vers l'harmonie intérieure grâce à la sophrologie
       </p>
-      <a
-        href="/contact"
-        class="mt-8 px-8 py-4 bg-purple-400 hover:bg-purple-600 rounded-full transition-colors duration-300"
-      >
-        Prendre rendez-vous
-      </a>
+      <div class="mt-8">
+        <ContactButtons variant="violet" />
+      </div>
     </div>
   </section>
 
@@ -73,14 +75,14 @@ import Layouts from "../layouts/Layouts.astro";
         <div>
           <div class="bg-white p-8 rounded-lg shadow-sm relative">
             <div class="mb-4">
-              <img class="w-12 h-12" src="images/breath.svg" />
+              <img class="w-12 h-12" src="/images/breath.svg" alt="" />
               <a
                 href="/services"
                 class="mt-4 px-6 py-2 hover:bg-gray-50 rounded-full transition-transform duration-300 transform hover:scale-110 absolute top-5 right-5"
               >
                 <img
                   src="/images/plus-svgrepo-com.svg"
-                  alt="plus logo"
+                  alt="En savoir plus"
                   class="w-8"
                 />
               </a>
@@ -98,14 +100,14 @@ import Layouts from "../layouts/Layouts.astro";
         <div>
           <div class="bg-white p-8 rounded-lg shadow-sm relative">
             <div class="mb-4">
-              <img class="w-12 h-12 grayscale" src="images/cardiaque.png" />
+              <img class="w-12 h-12 grayscale" src="/images/cardiaque.png" alt="" />
               <a
                 href="/services"
                 class="mt-4 px-6 py-2 hover:bg-gray-50 rounded-full transition-transform duration-300 transform hover:scale-110 absolute top-5 right-5"
               >
                 <img
                   src="/images/plus-svgrepo-com.svg"
-                  alt="plus logo"
+                  alt="En savoir plus"
                   class="w-8"
                 />
               </a>
@@ -123,14 +125,14 @@ import Layouts from "../layouts/Layouts.astro";
         <div>
           <div class="bg-white p-8 rounded-lg shadow-sm relative">
             <div class="mb-2">
-              <img class="w-16 h-16" src="images/mal-au-dos.jpg" />
+              <img class="w-16 h-16" src="/images/mal-au-dos.jpg" alt="" />
               <a
                 href="/services"
                 class="mt-4 px-6 py-2 hover:bg-gray-50 rounded-full transition-transform duration-300 transform hover:scale-110 absolute top-5 right-5"
               >
                 <img
                   src="/images/plus-svgrepo-com.svg"
-                  alt="plus logo"
+                  alt="En savoir plus"
                   class="w-8"
                 />
               </a>
@@ -151,14 +153,14 @@ import Layouts from "../layouts/Layouts.astro";
         <div>
           <div class="bg-white p-8 rounded-lg shadow-sm relative">
             <div class="mb-4">
-              <img class="w-12 h-12 grayscale" src="images/vieillir.avif" />
+              <img class="w-12 h-12 grayscale" src="/images/vieillir.avif" alt="" />
               <a
                 href="/services"
                 class="mt-4 px-6 py-2 hover:bg-gray-50 rounded-full transition-transform duration-300 transform hover:scale-110 absolute top-5 right-5"
               >
                 <img
                   src="/images/plus-svgrepo-com.svg"
-                  alt="plus logo"
+                  alt="En savoir plus"
                   class="w-8"
                 />
               </a>
@@ -180,14 +182,14 @@ import Layouts from "../layouts/Layouts.astro";
         <div>
           <div class="bg-white p-8 rounded-lg shadow-sm relative">
             <div class="mb-4">
-              <img class="w-16 h-16" src="images/enceinte.jpg" />
+              <img class="w-16 h-16" src="/images/enceinte.jpg" alt="" />
               <a
                 href="/services"
                 class="mt-4 px-6 py-2 hover:bg-gray-50 rounded-full transition-transform duration-300 transform hover:scale-110 absolute top-5 right-5"
               >
                 <img
                   src="/images/plus-svgrepo-com.svg"
-                  alt="plus logo"
+                  alt="En savoir plus"
                   class="w-8"
                 />
               </a>
@@ -206,14 +208,14 @@ import Layouts from "../layouts/Layouts.astro";
         <div>
           <div class="bg-white p-8 rounded-lg shadow-sm relative">
             <div class="mb-4">
-              <img class="w-12 h-12 grayscale" src="images/sleep.svg" />
+              <img class="w-12 h-12 grayscale" src="/images/sleep.svg" alt="" />
               <a
                 href="/services"
                 class="mt-4 px-6 py-2 hover:bg-gray-50 rounded-full transition-transform duration-300 transform hover:scale-110 absolute top-5 right-5"
               >
                 <img
                   src="/images/plus-svgrepo-com.svg"
-                  alt="plus logo"
+                  alt="En savoir plus"
                   class="w-8"
                 />
               </a>
@@ -233,14 +235,14 @@ import Layouts from "../layouts/Layouts.astro";
         <div>
           <div class="bg-white p-8 rounded-lg shadow-sm relative">
             <div class="mb-4">
-              <img class="w-16 h-16" src="images/stress.jpg" />
+              <img class="w-16 h-16" src="/images/stress.jpg" alt="" />
               <a
                 href="/services"
                 class="mt-4 px-6 py-2 hover:bg-gray-50 rounded-full transition-transform duration-300 transform hover:scale-110 absolute top-5 right-5"
               >
                 <img
                   src="/images/plus-svgrepo-com.svg"
-                  alt="plus logo"
+                  alt="En savoir plus"
                   class="w-8"
                 />
               </a>
@@ -258,14 +260,14 @@ import Layouts from "../layouts/Layouts.astro";
         <div>
           <div class="bg-white p-8 rounded-lg shadow-sm relative">
             <div class="mb-4">
-              <img class="w-14 h-14 grayscale" src="images/cinfiance.png" />
+              <img class="w-14 h-14 grayscale" src="/images/cinfiance.png" alt="" />
               <a
                 href="/services"
                 class="mt-4 px-6 py-2 hover:bg-gray-50 rounded-full transition-transform duration-300 transform hover:scale-110 absolute top-5 right-5"
               >
                 <img
                   src="/images/plus-svgrepo-com.svg"
-                  alt="plus logo"
+                  alt="En savoir plus"
                   class="w-8"
                 />
               </a>
@@ -330,14 +332,9 @@ import Layouts from "../layouts/Layouts.astro";
         Prêt à commencer votre voyage vers le mieux-être ?
       </h2>
       <p class="text-xl mb-8">
-        Prenez rendez-vous pour une première séance découverte
+        Contactez-moi par téléphone ou par mail pour une première séance découverte
       </p>
-      <a
-        href="/contact"
-        class="inline-block px-8 py-4 bg-white text-blue-400 rounded-full hover:bg-blue-50 transition-colors duration-300"
-      >
-        Prendre rendez-vous
-      </a>
+      <ContactButtons />
     </div>
   </section>
 </Layouts>

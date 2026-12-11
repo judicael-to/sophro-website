@@ -1,74 +1,77 @@
+import { useState } from "preact/hooks";
 import emailjs from "emailjs-com";
 
+// Identifiants EmailJS (clé publique, prévue pour être dans le navigateur)
+const SERVICE_ID = "service_8pv1tkc";
+const TEMPLATE_ID = "template_shcara8";
+const PUBLIC_KEY = "AqK-j9CyQ_7n6MvJG";
+
+const champ =
+  "w-full p-3 border border-slate-400 rounded-lg focus:ring-violet-300 focus:border-violet-300";
+
 export default function ContactForm() {
+  // "idle" | "envoi" | "ok" | "erreur"
+  const [etat, setEtat] = useState("idle");
+
   const handleSubmit = async (e) => {
-  e.preventDefault();
-  const form = e.target;
+    e.preventDefault();
+    const form = e.target;
+    setEtat("envoi");
+    try {
+      await emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, form, PUBLIC_KEY);
+      setEtat("ok");
+      form.reset();
+    } catch (error) {
+      console.error("Échec de l'envoi du message :", error);
+      setEtat("erreur");
+    }
+  };
 
-  try {
-    await emailjs.sendForm(
-      "service_8pv1tkc", // Replace with your EmailJS service ID
-      "template_shcara8", // Replace with your EmailJS template ID
-      form,
-      "AqK-j9CyQ_7n6MvJG" // Replace with your EmailJS public key
-    );
-    alert("Message Envoyé !!");
-    form.reset();
-  } catch (error) {
-    console.error("Failed to send message:", error);
-    alert("Failed to send message. Please try again.");
-  }
-};
-
-return (
-  <form onSubmit={handleSubmit} class="space-y-6">
-    <div>
-      <label for="name" class="block text-gray-600 mb-2">Nom</label>
-      <input 
-        id="first_name" 
-        name="first_name" 
-        required
-        class="w-full p-3 border border-slate-400 rounded-lg focus:ring-violet-300 focus:border-violet-300"
-        placeholder="Nom"
-      />
-    </div>
-    <div>
-      <label for="first_name" class="block text-gray-600 mb-2">Prénom</label>
-      <input 
-        id="name" 
-        name="name" 
-        required 
-        class="w-full p-3 border border-slate-400 rounded-lg focus:ring-violet-300 focus:border-violet-300"
-        placeholder="Prénom"
-      />
-    </div>
-    <div>
-      <label for="email" class="block text-gray-600 mb-2">Adresse email</label>
-      <input 
-        id="email" 
-        name="email" 
-        required 
-        class="w-full p-3 border border-slate-400 rounded-lg focus:ring-violet-300 focus:border-violet-300"
-        placeholder="votre.adresse@example.com"
-      />
-    </div>
-    <div>
-      <label for="message" class="block text-gray-600 mb-2">Message - Merci de m'indiquer vos besoins et vos problématiques</label>
-      <textarea 
-        id="message" 
-        name="message" 
-        rows="6" 
-        required 
-        class="w-full p-3 border border-slate-400 rounded-lg focus:ring-violet-300 focus:border-violet-300"
-      ></textarea>
-    </div>
-    <div>
-      <button 
-        class="w-full px-6 py-3 bg-blue-400 text-white font-semibold rounded-lg hover:bg-blue-500 transition-colors duration-300"
-      >
-        Envoyer le message
-      </button>
-    </div>
-  </form>
-);
+  return (
+    <form onSubmit={handleSubmit} class="space-y-6">
+      {/* Les noms des champs (first_name = nom, name = prénom) correspondent au modèle EmailJS : ne pas les renommer. */}
+      <div>
+        <label for="nom" class="block text-gray-600 mb-2">Nom</label>
+        <input id="nom" name="first_name" required autocomplete="family-name" class={champ} placeholder="Nom" />
+      </div>
+      <div>
+        <label for="prenom" class="block text-gray-600 mb-2">Prénom</label>
+        <input id="prenom" name="name" required autocomplete="given-name" class={champ} placeholder="Prénom" />
+      </div>
+      <div>
+        <label for="email" class="block text-gray-600 mb-2">Adresse email</label>
+        <input id="email" name="email" type="email" required autocomplete="email" class={champ} placeholder="votre.adresse@example.com" />
+      </div>
+      <div>
+        <label for="message" class="block text-gray-600 mb-2">
+          Message - Merci de m'indiquer vos besoins et vos problématiques
+        </label>
+        <textarea id="message" name="message" rows="6" required class={champ}></textarea>
+      </div>
+      <p class="text-sm text-gray-500">
+        Vos informations servent uniquement à répondre à votre demande et ne sont jamais
+        utilisées à des fins commerciales. <a href="/legal-notice" class="underline">En savoir plus</a>
+      </p>
+      <div>
+        <button
+          type="submit"
+          disabled={etat === "envoi"}
+          class="w-full px-6 py-3 bg-blue-400 text-white font-semibold rounded-lg hover:bg-blue-500 transition-colors duration-300 disabled:opacity-60"
+        >
+          {etat === "envoi" ? "Envoi en cours…" : "Envoyer le message"}
+        </button>
+      </div>
+      {etat === "ok" && (
+        <p role="status" class="p-4 rounded-lg bg-green-100 text-green-800">
+          Merci, votre message a bien été envoyé. Je vous réponds au plus vite.
+        </p>
+      )}
+      {etat === "erreur" && (
+        <p role="alert" class="p-4 rounded-lg bg-red-100 text-red-800">
+          Le message n'a pas pu être envoyé. Merci de réessayer, ou de me contacter directement
+          au 07 44 42 67 88 ou à Sophro-Qi.JC@outlook.com.
+        </p>
+      )}
+    </form>
+  );
 }

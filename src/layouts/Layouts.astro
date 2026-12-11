@@ -1,42 +1,107 @@
 ---
+import Navigation from "../components/Navigation.astro";
+import Footer from "../components/Footer.astro";
+import Analytics from "@vercel/analytics/astro";
+import { infos } from "../data/infos";
+
 interface Props {
   title: string;
-  description?: string;
+  description: string;
+  image?: string;
 }
 
-const { title, description } = Astro.props;
-import Navigation from '../components/Navigation.astro';
-import Analytics from '@vercel/analytics/astro';
+const { title, description, image = "/images/og-image.jpg" } = Astro.props;
+
+// Adresse officielle de la page (évite les doublons pour Google)
+const site = Astro.site ?? new URL("https://www.johannechieu.com");
+const canonical = new URL(Astro.url.pathname, site).href;
+const imageUrl = new URL(image, site).href;
+
+// Fiche « entreprise locale » lisible par Google (données structurées schema.org)
+const ficheGoogle = {
+  "@context": "https://schema.org",
+  "@type": "HealthAndBeautyBusiness",
+  "@id": `${site.origin}/#cabinet`,
+  name: `${infos.nom} - Sophrologue`,
+  alternateName: infos.entreprise,
+  description:
+    "Sophrologue certifiée RNCP au Plessis-Robinson : éducation respiratoire, cohérence cardiaque, gestion du stress, des émotions, des douleurs et du sommeil.",
+  url: site.origin + "/",
+  image: new URL("/images/Ma-photo-page-WEB.jpg", site).href,
+  logo: new URL("/images/logo.svg", site).href,
+  telephone: "+33744426788",
+  email: infos.email,
+  priceRange: "25 € - 60 €",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: infos.adresse.rue,
+    postalCode: infos.adresse.codePostal,
+    addressLocality: infos.adresse.ville,
+    addressRegion: "Hauts-de-Seine",
+    addressCountry: "FR",
+  },
+  geo: { "@type": "GeoCoordinates", latitude: 48.7777, longitude: 2.2548 },
+  areaServed: ["Le Plessis-Robinson", "Hauts-de-Seine", "Île-de-France"],
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:30",
+      closes: "17:00",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: "Saturday",
+      opens: "09:30",
+      closes: "11:00",
+    },
+  ],
+  founder: { "@type": "Person", name: infos.nom, jobTitle: infos.metier },
+};
 ---
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/images/logo.svg"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/images/logo.svg" />
     <meta name="generator" content={Astro.generator} />
+
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Aperçu quand le lien est partagé (Facebook, WhatsApp, LinkedIn…) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={`${infos.nom} - Sophrologue`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(ficheGoogle)} />
     <Analytics />
   </head>
-  <body>
+  <body class="flex flex-col min-h-screen">
     <Navigation />
-    <main class="pt-16">
+    <main class="pt-16 flex-1">
       <slot />
-    </main>  
+    </main>
+    <Footer />
   </body>
 </html>
 
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Engagement&display=swap');
-  @import url('https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&family=Engagement&display=swap');
-  *{
+  @import url("https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&family=Engagement&display=swap");
+  * {
     font-family: "Cabin", sans-serif;
     font-optical-sizing: auto;
     font-style: normal;
-    font-variation-settings:
-      "wdth" 100;
+    font-variation-settings: "wdth" 100;
   }
 
   strong {
