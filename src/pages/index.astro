@@ -2,6 +2,7 @@
 // src/pages/index.astro
 import Layouts from "../layouts/Layouts.astro";
 import ContactButtons from "../components/ContactButtons.astro";
+import BandeauTulipes from "../components/BandeauTulipes.astro";
 ---
 
 <Layouts
@@ -323,18 +324,6 @@ import ContactButtons from "../components/ContactButtons.astro";
     </div>
   </section>
 
-  <!-- CTA final -->
-  <section
-    class="py-20 px-4 bg-gradient-to-t from-purple-300 to-blue-300 text-white"
-  >
-    <div class="max-w-4xl mx-auto text-center">
-      <h2 class="text-3xl mb-6">
-        Prêt à commencer votre voyage vers le mieux-être ?
-      </h2>
-      <p class="text-xl mb-8">
-        Contactez-moi par téléphone ou par mail pour une première séance découverte
-      </p>
-      <ContactButtons />
-    </div>
-  </section>
+  <!-- Bas de page -->
+  <BandeauTulipes />
 </Layouts>

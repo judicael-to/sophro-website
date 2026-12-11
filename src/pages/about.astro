@@ -1,5 +1,6 @@
 ---
 // src/pages/about.astro
+import BandeauTulipes from '../components/BandeauTulipes.astro';
 import Layout from "../layouts/Layouts.astro";
 
 const certifications = [
@@ -204,18 +205,7 @@ const certifications = [
     </div>
   </section>
 
-  <!-- CTA Section -->
-  <section class="">
-    <div class="overflow-hidden">
-      <img
-        src="/images/Photo_pied_page_1.jpg"
-        class="object-cover h-56 w-full"
-        decoding="async"
-        loading="lazy"
-        alt=""
-      />
-    </div>
-  </section>
+  <BandeauTulipes />
 </Layout>
 
 <style>

@@ -7,7 +7,7 @@ const TEMPLATE_ID = "template_shcara8";
 const PUBLIC_KEY = "AqK-j9CyQ_7n6MvJG";
 
 const champ =
-  "w-full p-3 border border-slate-400 rounded-lg focus:ring-violet-300 focus:border-violet-300";
+  "w-full p-3 bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300 focus:bg-white";
 
 export default function ContactForm() {
   // "idle" | "envoi" | "ok" | "erreur"
@@ -30,13 +30,15 @@ export default function ContactForm() {
   return (
     <form onSubmit={handleSubmit} class="space-y-6">
       {/* Les noms des champs (first_name = nom, name = prénom) correspondent au modèle EmailJS : ne pas les renommer. */}
-      <div>
-        <label for="nom" class="block text-gray-600 mb-2">Nom</label>
-        <input id="nom" name="first_name" required autocomplete="family-name" class={champ} placeholder="Nom" />
-      </div>
-      <div>
-        <label for="prenom" class="block text-gray-600 mb-2">Prénom</label>
-        <input id="prenom" name="name" required autocomplete="given-name" class={champ} placeholder="Prénom" />
+      <div class="grid gap-6 sm:grid-cols-2">
+        <div>
+          <label for="nom" class="block text-gray-600 mb-2">Nom</label>
+          <input id="nom" name="first_name" required autocomplete="family-name" class={champ} placeholder="Nom" />
+        </div>
+        <div>
+          <label for="prenom" class="block text-gray-600 mb-2">Prénom</label>
+          <input id="prenom" name="name" required autocomplete="given-name" class={champ} placeholder="Prénom" />
+        </div>
       </div>
       <div>
         <label for="email" class="block text-gray-600 mb-2">Adresse email</label>
@@ -44,9 +46,9 @@ export default function ContactForm() {
       </div>
       <div>
         <label for="message" class="block text-gray-600 mb-2">
-          Message - Merci de m'indiquer vos besoins et vos problématiques
+          Votre message
         </label>
-        <textarea id="message" name="message" rows="6" required class={champ}></textarea>
+        <textarea id="message" name="message" rows="6" required class={champ} placeholder="Vos besoins, vos questions, vos disponibilités…"></textarea>
       </div>
       <p class="text-sm text-gray-500">
         Vos informations servent uniquement à répondre à votre demande et ne sont jamais
@@ -56,7 +58,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={etat === "envoi"}
-          class="w-full px-6 py-3 bg-blue-400 text-white font-semibold rounded-lg hover:bg-blue-500 transition-colors duration-300 disabled:opacity-60"
+          class="w-full px-6 py-3 bg-purple-400 text-white font-semibold rounded-full hover:bg-purple-600 transition-colors duration-300 disabled:opacity-60"
         >
           {etat === "envoi" ? "Envoi en cours…" : "Envoyer le message"}
         </button>

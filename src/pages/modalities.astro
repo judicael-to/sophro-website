@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layouts.astro';
+import BandeauTulipes from '../components/BandeauTulipes.astro';
 
 const informations = [
   { title: "Prise en charge mutuelle", description: "Certaines assurances complémentaires santé remboursent partiellement les séances de sophrologie. Renseignez-vous auprès de votre assureur." },
@@ -121,33 +122,17 @@ const informations = [
     </div>
   </section>
 
-  <!-- CTA Section -->
-  <section class="py-16 bg-gradient-to-t from-purple-300 to-blue-300 text-white">
-    <div class="md:flex">
-      <div class="ml-16">
-        <img class="w-50 h-20 mb-6" src="/images/LOGO-SSI.jpg" alt="Logo du Syndicat des Sophrologues Indépendants (SSI)">
-        <img class="w-50 h-20" src="/images/LOGO-Annuaire-des-Pros-SSI.png" alt="Logo Annuaire des Pros du SSI">
-      </div>
-      <div class="max-w-4xl mx-auto px-4 text-center">
-        <h2 class="text-3xl mb-6">Besoin de plus d'informations ?</h2>
-        <p class="mb-8 text-lg">
-          N'hésitez pas à me contacter pour toute question ou pour planifier une première séance découverte.
-        </p>
-        <a 
-          href="/contact" 
-          class="inline-block px-8 py-4 bg-white text-blue-400 rounded-full hover:bg-gray-100 transition-colors duration-300"
-        >
-          Contactez-moi
-        </a>
-      </div>
-      <div>
-        <img class="w-42 h-24 mr-16" src="/images/Affichage-Mediateur-de-la-consommation.jpg" alt="Médiateur de la consommation : Société de la Médiation Professionnelle, www.mediateur-consommation-smp.fr">
-      </div>
-      <div>
-
-      </div>
+  <!-- Bas de page -->
+  <!-- Logos SSI et médiateur de la consommation -->
+  <section class="py-10 px-4 bg-white">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-10">
+      <img class="h-20 w-auto" src="/images/LOGO-SSI.jpg" alt="Logo du Syndicat des Sophrologues Indépendants (SSI)" />
+      <img class="h-20 w-auto" src="/images/LOGO-Annuaire-des-Pros-SSI.png" alt="Logo Annuaire des Pros du SSI" />
+      <img class="h-28 w-auto rounded shadow-sm" src="/images/Affichage-Mediateur-de-la-consommation.jpg" alt="Médiateur de la consommation : Société de la Médiation Professionnelle, www.mediateur-consommation-smp.fr" />
     </div>
   </section>
+
+  <BandeauTulipes />
 </Layout>
 
 <style>
