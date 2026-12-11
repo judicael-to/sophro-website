@@ -24,6 +24,9 @@ const menuItems = [
   },
 ];
 
+// Page en cours, pour la mettre en évidence dans le menu
+const pageActuelle = Astro.url.pathname.replace(/\/$/, "");
+const estActif = (path: string) => pageActuelle === path;
 ---
 
 <nav class="bg-white shadow-lg fixed w-full z-50">
@@ -43,7 +46,13 @@ const menuItems = [
             <div class="relative group">
               <a
                 href={item.path}
-                class="py-4 px-3 text-gray-700 hover:text-purple-400 transition duration-300"
+                aria-current={estActif(item.path) ? "page" : undefined}
+                class:list={[
+                  "py-2 px-3 rounded-full transition duration-300",
+                  estActif(item.path)
+                    ? "bg-purple-50 text-purple-500"
+                    : "text-gray-700 hover:text-purple-400",
+                ]}
               >
                 {item.title}
               </a>
@@ -80,7 +89,13 @@ const menuItems = [
         <div>
           <a
             href={item.path}
-            class="block px-3 py-2 text-gray-700 hover:bg-purple-100 hover:text-purple-700 transition duration-300"
+            aria-current={estActif(item.path) ? "page" : undefined}
+            class:list={[
+              "block px-3 py-2 transition duration-300",
+              estActif(item.path)
+                ? "bg-purple-50 text-purple-500"
+                : "text-gray-700 hover:bg-purple-100 hover:text-purple-700",
+            ]}
           >
             {item.title}
           </a>

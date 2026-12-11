@@ -1,253 +1,342 @@
 ---
 import Layout from '../layouts/Layouts.astro';
 import BandeauTulipes from '../components/BandeauTulipes.astro';
+import { infos } from '../data/infos';
 
-const services = [
+// Accompagnements regroupés par thème. Le résumé est affiché en permanence,
+// le détail s'ouvre avec « Lire la suite ».
+const themes = [
   {
-    title: "Éducation et pratique respiratoire",
-    hasGrayText: true,
-    id: "respiration"
+    id: "respiration-coeur",
+    titre: "Respiration et cœur",
+    services: [
+      { id: "respiration", title: "Éducation et pratique respiratoire", icone: "/images/breath.svg",
+        resume: "La respiration est un outil puissant pour harmoniser le corps, l'esprit et les émotions." },
+      { id: "coherence", title: "Cohérence cardio-respiratoire", icone: "/images/cardiaque.png",
+        resume: "C'est une pratique respiratoire favorisant la santé. Elle met le système nerveux autonome, à la base de la santé, en équilibre." },
+    ],
   },
   {
-    title: "Cohérence cardio-respiratoire",
-    hasGrayText: true,
-    id: "coherence"
+    id: "douleurs",
+    titre: "Douleurs",
+    services: [
+      { id: "douleur", title: "Développer ses aptitudes à atténuer sa perception de la douleur", icone: "/images/stress.jpg",
+        resume: "Le champ d'action de la sophrologie est surtout orienté vers la douleur chronique, mais ce n'est pas exclusif." },
+      { id: "taac", title: "Techniques d'auto-ajustement corporel (TAAC) - Prévenir et atténuer les douleurs", icone: "/images/mal-au-dos.jpg",
+        resume: "Une méthode simple, naturelle et douce pour combattre les douleurs et tensions des cervicales, du dos et des membres." },
+    ],
   },
   {
-    title: "Développer ses aptitudes à atténuer sa perception de la douleur",
-    hasGrayText: true,
-    id: "douleur"
+    id: "stress-emotions",
+    titre: "Stress et émotions",
+    services: [
+      { id: "stress", title: "Adopter des stratégies pour réduire le stress", icone: "/images/stress.jpg",
+        resume: "La sophrologie va permettre d'augmenter le niveau de résistance. Elle agit à tous les niveaux du stress." },
+      { id: "emotions", title: "Mieux réguler les émotions en situation de crise", icone: "/images/cinfiance.png",
+        resume: "L'accueil des émotions permet de libérer les blocages, donne plus de fluidité pour optimiser notre fonctionnement et notre adaptation au quotidien." },
+    ],
   },
   {
-    title: "Techniques d'auto-ajustement corporel (TAAC) - Prévenir et atténuer les douleurs",
-    hasGrayText: true,
-    id: "taac"
+    id: "quotidien",
+    titre: "Bien-être au quotidien",
+    services: [
+      { id: "concentration", title: "Améliorer la concentration", icone: "/images/cinfiance.png",
+        resume: "Indispensable à la réalisation de nos activités quotidiennes et leur mémorisation, la concentration est une faculté précieuse, mais fragile et menacée." },
+      { id: "estime", title: "Renforcer l'estime de soi", icone: "/images/cinfiance.png",
+        resume: "La sophrologie offre des techniques simples et rapides d'entraînement permettant de redynamiser et de favoriser l'expression de l'être." },
+      { id: "sommeil", title: "Les insomnies", icone: "/images/sleep.svg",
+        resume: "Difficultés d'endormissement, réveils nocturnes, réveils précoces : la sophrologie offre des stratégies de résolution à découvrir en soi." },
+    ],
   },
   {
-    title: "Bien vieillir avec la sophrologie",
-    hasGrayText: true,
-    id: "vieillir"
+    id: "etapes-de-vie",
+    titre: "Étapes de la vie",
+    services: [
+      { id: "maternite", title: "Stress et périnatalité", icone: "/images/enceinte.jpg",
+        resume: "Permettre à la future mère de vivre une grossesse lucide et volontaire, d'être pleinement présente à chacune de ses étapes." },
+      { id: "vieillir", title: "Bien vieillir avec la sophrologie", icone: "/images/vieillir.avif",
+        resume: "Redonner espoir et joie de vivre pour cheminer qualitativement le plus longtemps possible." },
+    ],
   },
-  {
-    title: "Stress et périnatalité",
-    hasGrayText: true,
-    id: "maternite"
-  },
-  {
-    title: "Adopter des stratégies pour réduire le stress",
-    hasGrayText: true,
-    id: "stress"
-  },
-  {
-    title: "Mieux réguler les émotions en situation de crise",
-    hasGrayText: true,
-    id: "emotions"
-  },
-  {
-    title: "Améliorer la concentration",
-    hasGrayText: true,
-    duration: "duration-700",
-    id: "concentration"
-  },
-  {
-    title: "Renforcer l'estime de soi",
-    hasGrayText: true,
-    id: "estime"
-  },
-  {
-    title: "Les insomnies",
-    hasGrayText: false,
-    id: "sommeil"
-  }
 ];
+
+// Liste à plat, dans l'ordre d'affichage
+const services = themes.flatMap((theme) => theme.services);
 ---
 
-<Layout 
+<Layout
   title="Accompagnements | Johanne CHIEU - Sophrologue"
   description="Séances de sophrologie individuelles et en groupe au Plessis-Robinson : respiration, cohérence cardiaque, douleurs (TAAC), stress, émotions, sommeil, périnatalité, bien vieillir."
 >
-  <!-- Header Section -->
+  <!-- En-tête -->
   <div class="relative pt-32 pb-16 bg-gradient-to-b from-fuchsia-100 to-blue-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h1 class="text-4xl font-light mb-6">Accompagnements individuels et groupe</h1>
-      <p class="text-lg text-gray-600">
+      <p class="text-lg text-gray-600 max-w-4xl">
         La sophrologie renforce vos performances physiques et intellectuelles
         (concentration et mémorisation), améliore la productivité de la conscience,
         diminue le stress et l'anxiété, et augmente ainsi la confiance et l'estime de soi.
-    </p>
+      </p>
     </div>
   </div>
-  
-  <section class="bg-white py-12">
-    <div class="md:max-w-6xl md:mx-auto m-4">
-      
-      <section>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {services.map((service) => (
-            <div>
-              <div class={`${service.hasGrayText ? 'text-gray-600' : ''} bg-white p-4 rounded-lg shadow transition-transform duration-300 hover:scale-105`}>
-                <details class="group">
-                  <summary class="list-none text-lg font-semibold text-blue-400 cursor-pointer">{service.title}</summary>
-                  <div class={`overflow-hidden transition-max-height ${service.duration || 'duration-500'} ease-in-out max-h-0 group-open:max-h-screen group-closed:max-h-0`}>
-                    {service.id === "respiration" && (
-                      <>
-                        <p>Respirer semble si naturel, mais avez-vous déjà pensé à comment vous respirez ?</p>
-                        <p>Chaque jour, nous respirons sans même y penser.</p>
-                        <p>Pourtant apprendre à contrôler notre respiration peut transformer notre bien-être de manière profonde.</p>
-                        <p>Voici pourquoi vous devriez intégrer la maîtrise de la respiration à votre routine quotidienne, en particulier à travers la sophrologie.</p>
-                        <ul class="list-disc pl-7">
-                          <li>Renforcement de la santé physique.</li>
-                          <li>Amélioration de l'énergie.</li>
-                          <li>Amélioration de la concentration.</li>
-                          <li>Réduction du stress.</li>
-                          <li>Amélioration de la qualité du sommeil.</li>
-                          <li>Meilleure gestion de la douleur.</li>
-                        </ul>
-                        <p>Commencez petit, avec quelques minutes par jour, et observez les changements bénéfiques sur votre santé mentale et physique.</p>
-                        <p>Les techniques respiratoires sont nombreuses et diverses. En fonction de vos besoins, je vous accompagne avec des exercices adéquats, dans l'objectif d'augmenter votre capacité réspiratoire.</p>
-                      </>
-                    )}
-                    {service.id === "coherence" && (
-                      <>
-                        <p>C'est une mise en cohérence sur la résonnance du cœur et de la respiration.</p>
-                        <ul class="list-disc pl-7">
-                          <li>Elle favorise le recentrage physiologique rapide en cas de stress pour les personnes bien entraînées.</li>
-                          <li>Elle améliore le retour à l'état d'équilibre lorsque notre organisme est soumis à des émotions.</li>
-                          <li>Elle prévient les troubles cardio-respiratoires et l'hypertension artérielle.</li>
-                        </ul>
-                        <p>La méthode 3.6.5 de David O'Hare (médecin généraliste, nutritionniste) a vu le jour en 2013.</p>
-                        <p class="font-bold">La Fédération Française de Cardiologie en a fait sa recommandation N°1 pour la gestion du stress.</p>
-                        <p>Je vous accompagne pour la mise en place de cette méthode respiratoire 3.6.5. L'objectif est de vous rendre autonome pour que vous puissiez l'utiliser dans votre quotidien. Plus on pratique, plus l'amplitude de la variabilité cardiaque augmente (effet cumulatif). L'amplitude de la variabilité cardiaque est un marqueur de santé et de jeunesse biologique.</p>
-                        <p>Je suis équipée du logiciel Heart Tracker avec une pince détectrice de pouls.</p>
-                        <p>Je peux réaliser une évaluation précise de votre pratique de la cohérence cardiaque et de l'amplitude de la variabilité cardiaque grâce à un enregistrement de trois minutes.</p>
-                      </>
-                    )}
-                    {service.id === "douleur" && (
-                      <>
-                        <p>La douleur est une expérience sensorielle et émotionnelle désagréable, liée à une lésion tissulaire existante ou potentielle ou décrite en termes d'une telle lésion.</p>
-                        <p>La souffrance est un aspect passionnel de la douleur vécue par le sujet.</p>
-                        <p>Toute douleur est individuelle, subjective et intransmissible. C'est une expérience sensorielle affective et cognitive. Sa seule traduction est celle donnée par le sujet.</p>
-                        <p>Le champ d'action de la sophrologie est surtout orienté vers la douleur chronique, mais ce n'est pas exclusif.</p>
-                        <p>La douleur est tout à fait accessible à la sophronisation, pour peu que le sujet soit réceptif.</p>
-                        <p>L'intensité de la douleur n'est pas un indice prévisionnel de succès ou d'échec.</p>
-                        <p>La sophrologie permet l'investissement personnel de la personne en tant qu'acteur de la douleur.</p>
-                        <p>L'intérêt fondamental que peut avoir la pratique de la sophrologie dans le cadre des traitements de la douleur (réduction des substances chimiques).</p>
-                      </>
-                    )}
-                    {service.id === "taac" && (
-                      <>
-                        <p>Méthode associant la mobilisation selon une méthodologie bien particulière des respirations spécifiques, à un réinvestissement du rapport au « soma » et à Soi (approche intégrative et énergétique).</p>
-                        <p>Les TAAC reposent sur le principe qu'il existe une force auto-régulatrice ou une intelligence somatique, qui favorisera le rééquilibrage local et général.</p>
-                        <p>Techniques ciblées, axées sur des mobilisations naturelles et extrêmement douces de certaines parties du corps.</p>
-                        <p>Elles peuvent s'appliquer aux <strong>douleurs ponctuelles</strong> (aigues), mais aussi aux <strong>douleurs plus anciennes</strong>  (chroniques) des cervicales, du dos et des membres.</p>
-                        <p>Elles peuvent être pratiquées en complément d'un traitement médical ou dans une logique de prévention en santé ou d'amélioration de la santé.</p>
-                        <p><strong>Les TAAC se fondent sur la participation très active du consultant, ce qui vient précisément renforcer l'efficacité de la méthode.</strong></p>
-                        <p><i>Example de contre-indication :</i> douleurs non diagnostiquées par un Docteur en médecine (en particulier douleurs récurrentes et intenses)</p>
-                      </>
-                    )}
-                    {service.id === "vieillir" && (
-                      <p>Bienfaits de la sophrologie sur la perception corps :</p>
-                      <ul class="text-gray-600 list-disc pl-7">
-                        <li>regard positif et accueillant sur le corps en transformation ;</li>
-                        <li>accueillir les sensations corporelles nouvelles ;</li>
-                        <li>préserver et renforcer l’équilibre de base entre capacités d’adaptation et
-                          capacité de régulation ;</li>
-                        <li>confiance stimulée dans les capacités du corps.</li>
-                      </ul>
-                      <p>Bienfaits de la sophrologie sur la perception de l’esprit :</p>
-                      <ul class="text-gray-600 list-disc pl-7">
-                        <li>un nouveau regard sur ses performances cognitives ;</li>
-                        <li>relâchement mental, aptitude au lâcher-prise et à la tolérance ;</li>
-                        <li>amélioration de la qualité du sommeil et de la concentration ;</li>
-                        <li>renforcement de la confiance en soi et de l’estime de soi ;</li>
-                        <li>travail sur les capacités : mémoire, équilibre, apprentissage.</li>
-                      </ul>
-                    )}
-                    {service.id === "maternite" && (
-                      <p>Le stress de la mère influence la grossesse et a un impact significatif sur les issues de la
-                      naissance. L’anxiété a elle aussi des effets sur la mère, le déroulement de la grossesse, le
-                      fœtus et le devenir de l’enfant.</p>
-                      <p>Des solutions de régulation du stress, comme la pratiques respiratoires et la sophrologie
-    seront proposées.</p>
-                      <ul class="text-gray-600 list-disc pl-7">
-                        <li>La sophrologie permet à travers des exercices de respiration, de concentration et
-de visualisation, de construire des outils pour mieux vivre la grossesse et
-appréhender l’accouchement avec sérénité et confiance.</li>
-                        <li>C’est une méthode efficace pour faire face aux différentes étapes de la grossesse
-                          et de la maternité.</li>
-                        <li>La pratique de la sophrologie peut contribuer à soulager certains maux de
-                          grossesse comme le <strong>stress, l’anxiété</strong> ou <strong>les insomnies</strong>.</li>
-                        <li>La sophrologie va également aider la femme enceinte à mieux vivre ses
-changements corporels et se projeter avec plus de sérénité dans la perspective de
-son rôle de maman.</li>
-                        <li>L'objectif est de rendre la femme enceinte autonome, active pendant son accouchement et capable de mobiliser son énergie, sa confiance et ses capacités.</li>
-                      </ul>
-                    )}
-                    {service.id === "stress" && (
-                      <>
-                        <p>Deux faits majeurs entrainent une augmentation du niveau de stress.</p>
-                        <ul class="list-disc pl-7">
-                          <li>L'accroissement des contraintes et des pressions.</li>
-                          <li>La perte du sentiment de maîtrise sur son environnement.</li>
-                        </ul>
-                        <p>Les réactions biologiques au stress sont innées : c'est "l'instinct" de survie qui créée une réaction normale d'adaptation.</p>
-                        <p>La sophrologie va permettre d'augmenter le niveau de résistance.</p>
-                        <p>Elle agit à tous les niveaux du stress.</p>
-                        <p>Dans certains cas, elle peut éviter une prise en charge psychothérapeutique souvent longue.</p>
-                        <p>Elle est plus efficace à long terme par rapport à des techniques de détente ou de bien-être.</p>
-                        <p>Les exercices de sophrologie permettent d'activer le système nerveux parasympathique : le frein du stress.</p>
-                        <p>Alors que le système nerveux sympathique est l'accélérateur du corps, responsable de la stimulation physique en cas de stress.</p>
-                        <p>Son efficacité physiologique a été démontrée.</p>
-                      </>
-                    )}
-                    {service.id === "emotions" && (
-                      <>
-                        <p>L'émotion est à la fois sensation et construction mentale, fonction de survie, phénomène observable, brève et fréquente, peut devenir dysfonctionnelle, peut se cristalliser dans le corps. Elle se manifeste en trois temps : charge, tension, décharge.</p>
-                        <p>L'accueil des émotions permet de libérer les blocages, donne plus de fluidité pour optimiser notre fonctionnement et notre adaptation au quotidien.</p>
-                        <p>Les techniques de sophrologie vécues en niveau de conscience entre veille et sommeil quand notre corps est complètement détendu, apporte un soulagement rapide, un apprentissage facilité.</p>
-                        <ul class="list-disc pl-7">
-                          <li>Prendre conscience de notre corps permet d'évacuer des ressentis corporels.</li>
-                          <li>Nous libérer et nous reconstruire par la mobilisation de nos potentiels.</li>
-                        </ul>
-                      </>
-                    )}
-                    {service.id === "concentration" && (
-                      <>
-                        <p>Indispensable à la réalisation de nos activités quotidiennes et leur mémorisation, la concentration est une faculté précieuse, mais fragile et menacée. A l'heure de l'hyper-connexion multi-écrans, la canaliser s'avère parfois difficile, en particulier dans les environnements bruyants ou lorsque nous jonglons avec plusieurs tâches et plusieurs idées en même temps.</p>
-                        <p>Ce que nous désignons dans le langage courant par concentration peut être défini comme la capacité à ne faire qu'une chose et à la mener son terme.</p>
-                        <ul class="list-disc pl-7">
-                          <li>Pour bien se concentrer, préparer son corps, sa motivation et son environnement de travail est indispensable.</li>
-                          <li>Quand notre corps est posé, notre esprit peut se poser également là où nous le décidons.</li>
-                          <li>Réduire les tensions physiques qui peuvent nuire à la concentration.</li>
-                          <li>Se concentrer sur ses sensations corporelles ou sur sa respiration, pour ramener son attention lorsque l'on se sent distrait.</li>
-                        </ul>
-                      </>
-                    )}
-                    {service.id === "estime" && (
-                      <>
-                        <p>L'estime de soi est le jugement que l'on a de soi et que l'on porte sur soi, par ce jugement on se dévalorise.</p>
-                        <p>Elle entre en relation avec d'autres notions : l'image que l'on a de soi, la confiance en soi, l'amour de soi, mais aussi la vulnérabilité, la culpabilité, la honte, ou sa capacité à oser être soi-même, le sens de la vie...</p>
-                        <p>La sophrologie offre des techniques simples et rapides d'entraînement permettant de redynamiser et de favoriser l'expression de l'être. Ces techniques sont constituées d'exercices de respiration, de tension-détente, des postures, des exercices d'évacuation, des techniques de mobilisation de l'énergie ou de vibration par le son, etc...</p>
-                      </>
-                    )}
-                    {service.id === "sommeil" && (
-                      <>
-                        <p class="text-gray-600">La sophrologie est sans doute la meilleure méthode pour venir à bout des insomnies car elle possède les techniques permettant d'agir sur les différents pôles de l'insomnie. Difficultés d'endormissement, réveils nocturnes, réveils précoces. Elle offre des stratégies de résolution à découvrir en soi.</p>
-                        <p class="text-gray-600">Champ d'application de la sophrologie : les insomnies courantes, transitoires réactionnelles, dues à un état de stress, à des causes psychologiques ou physiologiques.</p>
-                        <p class="text-gray-600">Toute pathologie mentale, médicale ou liée à un usage de drogues sort de ce champ, et sera l'affaire de spécialistes.</p>
-                      </>
-                    )}
-                  </div>
-                </details>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
 
+  <!-- Vue d'ensemble : tous les accompagnements d'un coup d'œil -->
+  <section class="bg-white py-12 px-4">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-2xl md:text-3xl font-light mb-8 text-center">Tous mes accompagnements</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+        {services.map((service) => (
+          <a
+            href={`#${service.id}`}
+            data-ouvrir={service.id}
+            class="flex flex-col items-center text-center gap-3 p-5 bg-gray-50 rounded-xl shadow-sm hover:shadow-md hover:bg-white transition"
+          >
+            <img src={service.icone} alt="" class="w-12 h-12 object-contain grayscale" />
+            <span class="text-sm md:text-base text-gray-800 leading-snug">{service.title}</span>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 
+  <!-- Détail de chaque accompagnement -->
+  <section class="bg-gray-50 py-12 px-4">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-2xl md:text-3xl font-light mb-8 text-center">En détail</h2>
+      <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem] items-start">
+      <div class="space-y-5">
+        {services.map((service) => (
+        <article id={service.id} class="scroll-mt-24 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow">
+          <details class="group">
+            <summary class="list-none cursor-pointer p-6 flex gap-5 items-start">
+              <img src={service.icone} alt="" class="w-12 h-12 object-contain shrink-0 mt-1 grayscale" />
+              <div class="flex-1">
+                <h3 class="text-lg md:text-xl text-blue-500 font-semibold mb-2">{service.title}</h3>
+                <p class="text-gray-600">{service.resume}</p>
+                <span class="inline-flex items-center gap-1 mt-3 text-sm text-purple-600">
+                  <span class="group-open:hidden">Lire la suite</span>
+                  <span class="hidden group-open:inline">Réduire</span>
+                  <svg class="w-4 h-4 transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                  </svg>
+                </span>
+              </div>
+            </summary>
+            <div class="detail px-6 pb-6 md:pl-[5.25rem] text-gray-700 leading-relaxed">
+              {service.id === "respiration" && (
+        <>
+          <p>Respirer semble si naturel, mais avez-vous déjà pensé à comment vous respirez ?</p>
+          <p>Chaque jour, nous respirons sans même y penser.</p>
+          <p>Pourtant apprendre à contrôler notre respiration peut transformer notre bien-être de manière profonde.</p>
+          <p>Voici pourquoi vous devriez intégrer la maîtrise de la respiration à votre routine quotidienne, en particulier à travers la sophrologie.</p>
+          <ul class="list-disc pl-7">
+            <li>Renforcement de la santé physique.</li>
+            <li>Amélioration de l'énergie.</li>
+            <li>Amélioration de la concentration.</li>
+            <li>Réduction du stress.</li>
+            <li>Amélioration de la qualité du sommeil.</li>
+            <li>Meilleure gestion de la douleur.</li>
+          </ul>
+          <p>Commencez petit, avec quelques minutes par jour, et observez les changements bénéfiques sur votre santé mentale et physique.</p>
+          <p>Les techniques respiratoires sont nombreuses et diverses. En fonction de vos besoins, je vous accompagne avec des exercices adéquats, dans l'objectif d'augmenter votre capacité respiratoire.</p>
+        </>
+      )}
+      {service.id === "coherence" && (
+        <>
+          <p>C'est une mise en cohérence sur la résonnance du cœur et de la respiration.</p>
+          <ul class="list-disc pl-7">
+            <li>Elle favorise le recentrage physiologique rapide en cas de stress pour les personnes bien entraînées.</li>
+            <li>Elle améliore le retour à l'état d'équilibre lorsque notre organisme est soumis à des émotions.</li>
+            <li>Elle prévient les troubles cardio-respiratoires et l'hypertension artérielle.</li>
+          </ul>
+          <p>La méthode 3.6.5 de David O'Hare (médecin généraliste, nutritionniste) a vu le jour en 2013.</p>
+          <p class="font-bold">La Fédération Française de Cardiologie en a fait sa recommandation N°1 pour la gestion du stress.</p>
+          <p>Je vous accompagne pour la mise en place de cette méthode respiratoire 3.6.5. L'objectif est de vous rendre autonome pour que vous puissiez l'utiliser dans votre quotidien. Plus on pratique, plus l'amplitude de la variabilité cardiaque augmente (effet cumulatif). L'amplitude de la variabilité cardiaque est un marqueur de santé et de jeunesse biologique.</p>
+          <p>Je suis équipée du logiciel Heart Tracker avec une pince détectrice de pouls.</p>
+          <p>Je peux réaliser une évaluation précise de votre pratique de la cohérence cardiaque et de l'amplitude de la variabilité cardiaque grâce à un enregistrement de trois minutes.</p>
+        </>
+      )}
+      {service.id === "douleur" && (
+        <>
+          <p>La douleur est une expérience sensorielle et émotionnelle désagréable, liée à une lésion tissulaire existante ou potentielle ou décrite en termes d'une telle lésion.</p>
+          <p>La souffrance est un aspect passionnel de la douleur vécue par le sujet.</p>
+          <p>Toute douleur est individuelle, subjective et intransmissible. C'est une expérience sensorielle affective et cognitive. Sa seule traduction est celle donnée par le sujet.</p>
+          <p>Le champ d'action de la sophrologie est surtout orienté vers la douleur chronique, mais ce n'est pas exclusif.</p>
+          <p>La douleur est tout à fait accessible à la sophronisation, pour peu que le sujet soit réceptif.</p>
+          <p>L'intensité de la douleur n'est pas un indice prévisionnel de succès ou d'échec.</p>
+          <p>La sophrologie permet l'investissement personnel de la personne en tant qu'acteur de la douleur.</p>
+          <p>L'intérêt fondamental que peut avoir la pratique de la sophrologie dans le cadre des traitements de la douleur (réduction des substances chimiques).</p>
+        </>
+      )}
+      {service.id === "taac" && (
+        <>
+          <p>Méthode associant la mobilisation selon une méthodologie bien particulière des respirations spécifiques, à un réinvestissement du rapport au « soma » et à Soi (approche intégrative et énergétique).</p>
+          <p>Les TAAC reposent sur le principe qu'il existe une force auto-régulatrice ou une intelligence somatique, qui favorisera le rééquilibrage local et général.</p>
+          <p>Techniques ciblées, axées sur des mobilisations naturelles et extrêmement douces de certaines parties du corps.</p>
+          <p>Elles peuvent s'appliquer aux <strong>douleurs ponctuelles</strong> (aigues), mais aussi aux <strong>douleurs plus anciennes</strong>  (chroniques) des cervicales, du dos et des membres.</p>
+          <p>Elles peuvent être pratiquées en complément d'un traitement médical ou dans une logique de prévention en santé ou d'amélioration de la santé.</p>
+          <p><strong>Les TAAC se fondent sur la participation très active du consultant, ce qui vient précisément renforcer l'efficacité de la méthode.</strong></p>
+          <p><i>Exemple de contre-indication :</i> douleurs non diagnostiquées par un Docteur en médecine (en particulier douleurs récurrentes et intenses)</p>
+        </>
+      )}
+      {service.id === "vieillir" && (
+        <>
+        <p>Bienfaits de la sophrologie sur la perception corps :</p>
+        <ul class="list-disc pl-7">
+          <li>regard positif et accueillant sur le corps en transformation ;</li>
+          <li>accueillir les sensations corporelles nouvelles ;</li>
+          <li>préserver et renforcer l’équilibre de base entre capacités d’adaptation et
+            capacité de régulation ;</li>
+          <li>confiance stimulée dans les capacités du corps.</li>
+        </ul>
+        <p>Bienfaits de la sophrologie sur la perception de l’esprit :</p>
+        <ul class="list-disc pl-7">
+          <li>un nouveau regard sur ses performances cognitives ;</li>
+          <li>relâchement mental, aptitude au lâcher-prise et à la tolérance ;</li>
+          <li>amélioration de la qualité du sommeil et de la concentration ;</li>
+          <li>renforcement de la confiance en soi et de l’estime de soi ;</li>
+          <li>travail sur les capacités : mémoire, équilibre, apprentissage.</li>
+        </ul>
+        </>
+      )}
+      {service.id === "maternite" && (
+        <>
+        <p>Le stress de la mère influence la grossesse et a un impact significatif sur les issues de la
+        naissance. L’anxiété a elle aussi des effets sur la mère, le déroulement de la grossesse, le
+        fœtus et le devenir de l’enfant.</p>
+        <p>Des solutions de régulation du stress, comme la pratiques respiratoires et la sophrologie
+    seront proposées.</p>
+        <ul class="list-disc pl-7">
+          <li>La sophrologie permet à travers des exercices de respiration, de concentration et
+de visualisation, de construire des outils pour mieux vivre la grossesse et
+appréhender l’accouchement avec sérénité et confiance.</li>
+          <li>C’est une méthode efficace pour faire face aux différentes étapes de la grossesse
+            et de la maternité.</li>
+          <li>La pratique de la sophrologie peut contribuer à soulager certains maux de
+            grossesse comme le <strong>stress, l’anxiété</strong> ou <strong>les insomnies</strong>.</li>
+          <li>La sophrologie va également aider la femme enceinte à mieux vivre ses
+changements corporels et se projeter avec plus de sérénité dans la perspective de
+son rôle de maman.</li>
+          <li>L'objectif est de rendre la femme enceinte autonome, active pendant son accouchement et capable de mobiliser son énergie, sa confiance et ses capacités.</li>
+        </ul>
+        </>
+      )}
+      {service.id === "stress" && (
+        <>
+          <p>Deux faits majeurs entrainent une augmentation du niveau de stress.</p>
+          <ul class="list-disc pl-7">
+            <li>L'accroissement des contraintes et des pressions.</li>
+            <li>La perte du sentiment de maîtrise sur son environnement.</li>
+          </ul>
+          <p>Les réactions biologiques au stress sont innées : c'est "l'instinct" de survie qui créée une réaction normale d'adaptation.</p>
+          <p>La sophrologie va permettre d'augmenter le niveau de résistance.</p>
+          <p>Elle agit à tous les niveaux du stress.</p>
+          <p>Dans certains cas, elle peut éviter une prise en charge psychothérapeutique souvent longue.</p>
+          <p>Elle est plus efficace à long terme par rapport à des techniques de détente ou de bien-être.</p>
+          <p>Les exercices de sophrologie permettent d'activer le système nerveux parasympathique : le frein du stress.</p>
+          <p>Alors que le système nerveux sympathique est l'accélérateur du corps, responsable de la stimulation physique en cas de stress.</p>
+          <p>Son efficacité physiologique a été démontrée.</p>
+        </>
+      )}
+      {service.id === "emotions" && (
+        <>
+          <p>L'émotion est à la fois sensation et construction mentale, fonction de survie, phénomène observable, brève et fréquente, peut devenir dysfonctionnelle, peut se cristalliser dans le corps. Elle se manifeste en trois temps : charge, tension, décharge.</p>
+          <p>L'accueil des émotions permet de libérer les blocages, donne plus de fluidité pour optimiser notre fonctionnement et notre adaptation au quotidien.</p>
+          <p>Les techniques de sophrologie vécues en niveau de conscience entre veille et sommeil quand notre corps est complètement détendu, apporte un soulagement rapide, un apprentissage facilité.</p>
+          <ul class="list-disc pl-7">
+            <li>Prendre conscience de notre corps permet d'évacuer des ressentis corporels.</li>
+            <li>Nous libérer et nous reconstruire par la mobilisation de nos potentiels.</li>
+          </ul>
+        </>
+      )}
+      {service.id === "concentration" && (
+        <>
+          <p>Indispensable à la réalisation de nos activités quotidiennes et leur mémorisation, la concentration est une faculté précieuse, mais fragile et menacée. A l'heure de l'hyper-connexion multi-écrans, la canaliser s'avère parfois difficile, en particulier dans les environnements bruyants ou lorsque nous jonglons avec plusieurs tâches et plusieurs idées en même temps.</p>
+          <p>Ce que nous désignons dans le langage courant par concentration peut être défini comme la capacité à ne faire qu'une chose et à la mener son terme.</p>
+          <ul class="list-disc pl-7">
+            <li>Pour bien se concentrer, préparer son corps, sa motivation et son environnement de travail est indispensable.</li>
+            <li>Quand notre corps est posé, notre esprit peut se poser également là où nous le décidons.</li>
+            <li>Réduire les tensions physiques qui peuvent nuire à la concentration.</li>
+            <li>Se concentrer sur ses sensations corporelles ou sur sa respiration, pour ramener son attention lorsque l'on se sent distrait.</li>
+          </ul>
+        </>
+      )}
+      {service.id === "estime" && (
+        <>
+          <p>L'estime de soi est le jugement que l'on a de soi et que l'on porte sur soi, par ce jugement on se dévalorise.</p>
+          <p>Elle entre en relation avec d'autres notions : l'image que l'on a de soi, la confiance en soi, l'amour de soi, mais aussi la vulnérabilité, la culpabilité, la honte, ou sa capacité à oser être soi-même, le sens de la vie...</p>
+          <p>La sophrologie offre des techniques simples et rapides d'entraînement permettant de redynamiser et de favoriser l'expression de l'être. Ces techniques sont constituées d'exercices de respiration, de tension-détente, des postures, des exercices d'évacuation, des techniques de mobilisation de l'énergie ou de vibration par le son, etc...</p>
+        </>
+      )}
+      {service.id === "sommeil" && (
+        <>
+          <p>La sophrologie est sans doute la meilleure méthode pour venir à bout des insomnies car elle possède les techniques permettant d'agir sur les différents pôles de l'insomnie. Difficultés d'endormissement, réveils nocturnes, réveils précoces. Elle offre des stratégies de résolution à découvrir en soi.</p>
+          <p>Champ d'application de la sophrologie : les insomnies courantes, transitoires réactionnelles, dues à un état de stress, à des causes psychologiques ou physiologiques.</p>
+          <p>Toute pathologie mentale, médicale ou liée à un usage de drogues sort de ce champ, et sera l'affaire de spécialistes.</p>
+        </>
+      )}
+            </div>
+          </details>
+        </article>
+        ))}
+      </div>
+
+      <!-- Panneau latéral de contact (reste visible en descendant sur ordinateur) -->
+      <aside class="lg:sticky lg:top-24 bg-white rounded-xl shadow-sm p-6">
+        <h3 class="text-lg text-gray-800 mb-2">Un accompagnement vous intéresse ?</h3>
+        <p class="text-sm text-gray-600 mb-5">
+          Contactez-moi pour en parler ou pour planifier une première séance découverte.
+        </p>
+        <div class="space-y-3">
+          <a
+            href={infos.telephoneLien}
+            class="block text-center px-4 py-3 rounded-full bg-purple-400 hover:bg-purple-600 text-white transition-colors"
+          >
+            Appeler le {infos.telephone}
+          </a>
+          <a
+            href={`mailto:${infos.email}`}
+            class="block text-center px-4 py-3 rounded-full bg-purple-50 hover:bg-purple-100 text-purple-600 transition-colors"
+          >
+            Écrire un mail
+          </a>
+        </div>
+        <div class="mt-6 pt-5 border-t border-gray-100 text-sm text-gray-600 space-y-1">
+          <p class="font-semibold text-gray-700">Horaires</p>
+          {infos.horaires.map((h) => <p>{h.jours} : {h.heures}</p>)}
+          <a href="/modalities" class="inline-block mt-3 text-blue-500 hover:underline">
+            Voir les tarifs et le déroulement des séances →
+          </a>
+        </div>
+      </aside>
+      </div>
+    </div>
+  </section>
 
   <BandeauTulipes />
 </Layout>
+
+<script>
+  // Ouvre automatiquement l'accompagnement choisi dans la vue d'ensemble
+  function ouvrir(id: string) {
+    const fiche = document.getElementById(id)?.querySelector("details");
+    if (fiche) fiche.open = true;
+  }
+  document.querySelectorAll<HTMLAnchorElement>("[data-ouvrir]").forEach((lien) => {
+    lien.addEventListener("click", () => ouvrir(lien.dataset.ouvrir!));
+  });
+  if (location.hash) ouvrir(location.hash.slice(1));
+</script>
+
+<style>
+  .detail :global(p),
+  .detail :global(ul) {
+    margin-bottom: 0.75rem;
+  }
+  .detail :global(li) {
+    margin-bottom: 0.25rem;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+</style>
