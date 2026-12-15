@@ -1,6 +1,24 @@
 ---
 import Layout from '../layouts/Layouts.astro';
 import BandeauTulipes from '../components/BandeauTulipes.astro';
+import { infos } from '../data/infos';
+
+const fichesEnLigne = [
+  {
+    titre: "Annuaire du SSI",
+    texte: "Ma fiche dans l’annuaire des professionnels du Syndicat des Sophrologues Indépendants.",
+    lien: infos.ficheSSI,
+    logo: "/images/LOGO-SSI.jpg",
+    logoAlt: "Logo du Syndicat des Sophrologues Indépendants",
+  },
+  {
+    titre: "Resalib",
+    texte: "Ma fiche praticienne sur Resalib, l’annuaire des praticiens du bien-être.",
+    lien: infos.ficheResalib,
+    logo: "/images/logo-resalib.png",
+    logoAlt: "Logo Resalib",
+  },
+];
 
 const informations = [
   { title: "Prise en charge mutuelle", description: "Certaines assurances complémentaires santé remboursent partiellement les séances de sophrologie. Renseignez-vous auprès de votre assureur." },
@@ -130,16 +148,43 @@ const informations = [
             <p>{info.description}</p>
           </div>
         ))}
+        <div class="bg-gray-50 p-6 rounded-lg shadow">
+          <h3 class="text-xl font-medium text-blue-400 mb-4">Me retrouver en ligne</h3>
+          <div class="grid sm:grid-cols-2 gap-4">
+            {fichesEnLigne.map(fiche => (
+              <a
+                href={fiche.lien}
+                target="_blank"
+                rel="noopener"
+                class="group flex items-center gap-4 bg-white p-4 rounded-lg border border-gray-200 hover:shadow transition"
+              >
+                <img class="h-14 w-14 object-contain shrink-0" src={fiche.logo} alt={fiche.logoAlt} loading="lazy" />
+                <span>
+                  <span class="block font-medium text-gray-800 group-hover:text-blue-400">{fiche.titre} ↗</span>
+                  <span class="block text-sm text-gray-500">{fiche.texte}</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Bas de page -->
-  <!-- Logos SSI et médiateur de la consommation -->
+  <!-- Logos RNCP, SSI, Resalib et médiateur de la consommation -->
   <section class="py-10 px-4 bg-white">
     <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-10">
-      <img class="h-20 w-auto" src="/images/LOGO-SSI.jpg" alt="Logo du Syndicat des Sophrologues Indépendants (SSI)" />
-      <img class="h-20 w-auto" src="/images/LOGO-Annuaire-des-Pros-SSI.png" alt="Logo Annuaire des Pros du SSI" />
+      <img class="h-24 w-auto" src="/images/logo-rncp.png" alt="Titulaire d’une certification RNCP, niveau de qualification reconnu par l’État" loading="lazy" />
+      <a href={infos.ficheSSI} target="_blank" rel="noopener" title="Ma fiche dans l’annuaire du SSI">
+        <img class="h-20 w-auto" src="/images/LOGO-SSI.jpg" alt="Logo du Syndicat des Sophrologues Indépendants (SSI)" />
+      </a>
+      <a href={infos.ficheSSI} target="_blank" rel="noopener" title="Ma fiche dans l’annuaire du SSI">
+        <img class="h-20 w-auto" src="/images/LOGO-Annuaire-des-Pros-SSI.png" alt="Logo Annuaire des Pros du SSI" />
+      </a>
+      <a href={infos.ficheResalib} target="_blank" rel="noopener" title="Ma fiche Resalib">
+        <img class="h-20 w-auto" src="/images/logo-resalib.png" alt="Logo Resalib" loading="lazy" />
+      </a>
       <img class="h-28 w-auto rounded shadow-sm" src="/images/Affichage-Mediateur-de-la-consommation.jpg" alt="Médiateur de la consommation : Société de la Médiation Professionnelle, www.mediateur-consommation-smp.fr" />
     </div>
   </section>

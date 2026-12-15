@@ -12,6 +12,9 @@ export const infos = {
     codePostal: "92350",
     ville: "Le Plessis-Robinson",
   },
+  // Fiches en ligne (annuaire du syndicat SSI et Resalib)
+  ficheSSI: "https://www.syndicat-sophrologues-independant.fr/annuaire-des-professionnels/1248-ile-de-france-johanne-chieu.html",
+  ficheResalib: "https://www.resalib.fr/praticien/108026-johanne-chieu-sophrologue-le-plessis-robinson",
   horaires: [
     { jours: "Lundi au vendredi", heures: "9h30 à 17h00" },
     { jours: "Samedi", heures: "9h30 à 11h00" },
