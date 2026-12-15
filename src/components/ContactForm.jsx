@@ -52,7 +52,7 @@ export default function ContactForm() {
       </div>
       <p class="text-sm text-gray-500">
         Vos informations servent uniquement à répondre à votre demande et ne sont jamais
-        utilisées à des fins commerciales. <a href="/legal-notice" class="underline">En savoir plus</a>
+        utilisées à des fins commerciales. <a href="/mentions-legales" class="underline">En savoir plus</a>
       </p>
       <div>
         <button
