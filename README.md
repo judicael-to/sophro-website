@@ -1,7 +1,7 @@
 # Site de Johanne CHIEU, sophrologue
 
 Site vitrine de Sophro-Qi JC (Le Plessis-Robinson), fait avec Astro et Tailwind, hébergé sur Vercel.
-Domaine : https://www.johannechieu.com
+Domaine : https://www.johannechieu.fr
 
 ## Lancer le site en local
 

@@ -47,6 +47,7 @@ const blocs = [
     lignes: [
       `Les informations envoyées par le formulaire de contact (nom, prénom, email, message) sont transmises par mail à ${infos.nom} via le service EmailJS. Elles servent uniquement à répondre à votre demande et ne sont ni revendues ni utilisées à des fins commerciales.`,
       "Elles sont conservées le temps nécessaire au suivi de votre demande, puis supprimées.",
+      "Pour bloquer les envois automatiques (robots), le formulaire utilise Google reCAPTCHA, qui peut recueillir des informations techniques sur votre navigateur. Ce service est soumis aux règles de confidentialité (policies.google.com/privacy) et aux conditions d'utilisation (policies.google.com/terms) de Google.",
       `Conformément au RGPD, vous pouvez demander l'accès, la rectification ou la suppression de vos données en écrivant à ${infos.email}. Vous pouvez aussi adresser une réclamation à la CNIL (www.cnil.fr).`,
     ],
   },
@@ -67,7 +68,7 @@ const blocs = [
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h1 class="text-4xl font-light mb-6">Mentions légales</h1>
       <p class="text-lg text-gray-600">
-        Retrouvez toutes les informations légales concernant le site johannechieu.com.
+        Retrouvez toutes les informations légales concernant le site johannechieu.fr.
       </p>
     </div>
   </div>

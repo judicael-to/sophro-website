@@ -13,7 +13,7 @@ interface Props {
 const { title, description, image = "/images/og-image.jpg" } = Astro.props;
 
 // Adresse officielle de la page (évite les doublons pour Google)
-const site = Astro.site ?? new URL("https://www.johannechieu.com");
+const site = Astro.site ?? new URL("https://www.johannechieu.fr");
 const canonical = new URL(Astro.url.pathname, site).href;
 const imageUrl = new URL(image, site).href;
 

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.johannechieu.com/sitemap-index.xml
+Sitemap: https://www.johannechieu.fr/sitemap-index.xml

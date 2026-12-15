@@ -6,7 +6,7 @@ import preact from '@astrojs/preact';
 import vercel from '@astrojs/vercel/serverless';
 
 export default defineConfig({
-	site: 'https://www.johannechieu.com',
+	site: 'https://www.johannechieu.fr',
 	trailingSlash: 'never',
 	// Anciennes adresses en anglais : redirection 301 vers les adresses en français
 	redirects: {
