@@ -10,7 +10,7 @@ const informations = [
 
 <Layout 
   title="Modalités | Johanne CHIEU - Sophrologue"
-  description="Déroulement des séances, tarifs (60 € la séance individuelle, forfaits, séances de groupe), horaires et prise en charge mutuelle. Cabinet au Plessis-Robinson."
+  description="Déroulement des séances, tarifs (60 € la séance individuelle, séances collectives à 25 €), horaires et prise en charge mutuelle. Cabinet au Plessis-Robinson."
 >
   <!-- Hero Section -->
   <div class="relative pt-32 pb-16 bg-gradient-to-b from-fuchsia-100 to-blue-100">
@@ -65,25 +65,37 @@ const informations = [
   <section class="py-16 bg-gray-50">
     <div class="max-w-4xl mx-auto px-4">
       <h2 class="text-3xl font-light mb-8 text-blue-400">Tarifs</h2>
-      <div class="pb-8 grid md:grid-cols-2 gap-8">
-        <div>  
+      <div class="pb-8 flex flex-col gap-8">
+        <div>
           <div class="bg-white p-6 rounded-lg shadow-sm">
               <p class="text-2xl font-medium">Séance individuelle</p>
               <p class="pb-4 text-gray-500">En présentiel ou visioconférence</p>
-              <p class="text-xl">Adulte</p>
-              <p class="pb-2">60 € la séance d’1 heure</p>
-              <p class="pb-2">Forfait de 3 séances, 150 €</p>
-              <p class="text-xl">Etudiant</p>
-              <p class="pb-2">50 € la séance d’1 heure</p>
-              <p class="pb-2">Forfait de 3 séances, 120 €</p>
+              <p class="text-xl">Étudiant - Adulte - Senior</p>
+              <p class="pb-2">60 € la séance de 60 minutes</p>
           </div>
         </div>
         <div>
           <div class="bg-white p-6 rounded-lg shadow-sm">
-            <p class="text-2xl font-medium">Séance de groupe</p>
-            <p class="pb-4 text-gray-500">3 personnes minimum</p>
-            <p class="text-xl">Adulte</p>
-            <p class="pb-2">25 € par personne la séance d’1 heure</p>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <p class="text-2xl font-medium">Séances collectives</p>
+                <p class="pb-4 text-gray-500">Groupe de trois personnes</p>
+                <p class="pb-2">Le mercredi ou le jeudi de 10 h à 11 h</p>
+                <p class="pb-2">25 € la séance de 60 minutes</p>
+                <p class="pb-2">200 € les dix séances</p>
+              </div>
+              <div>
+                <p class="text-2xl font-medium pb-2">Thèmes proposés en groupe</p>
+                <ul class="list-disc pl-5 space-y-1 text-gray-700">
+                  <li><a class="hover:text-blue-400 underline-offset-2 hover:underline" href="/services#respiration">Pratique respiratoire</a></li>
+                  <li><a class="hover:text-blue-400 underline-offset-2 hover:underline" href="/services#stress">Stress et anxiété</a></li>
+                  <li><a class="hover:text-blue-400 underline-offset-2 hover:underline" href="/services#emotions">Accueillir et réguler les émotions</a></li>
+                  <li><a class="hover:text-blue-400 underline-offset-2 hover:underline" href="/services#estime">Confiance en soi</a></li>
+                  <li><a class="hover:text-blue-400 underline-offset-2 hover:underline" href="/services#sommeil">Détente et insomnies</a></li>
+                  <li><a class="hover:text-blue-400 underline-offset-2 hover:underline" href="/services#taac">Techniques d'auto-ajustement corporel</a></li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </div>
